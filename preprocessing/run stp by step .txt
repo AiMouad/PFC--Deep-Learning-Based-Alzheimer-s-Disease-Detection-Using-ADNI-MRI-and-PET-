@@ -1,0 +1,26 @@
+Run step by step :
+
+python preprocessing\step1_n4_bias.py `
+    --in_root  "D:\dataset proj\dataset_organised" `
+    --out_root "D:\dataset proj\preprocessing\step1_n4" `
+    --n_jobs 1
+    
+python preprocessing\step2_registration.py --in_root "D:\dataset proj\preprocessing\step1_n4" --out_root "D:\dataset proj\preprocessing\step2_registration" --mni_template "D:\dataset proj\MNI152_T1_1mm.nii.gz" --n_jobs 1
+
+python preprocessing\step3_skull_strip.py --in_root "D:\dataset proj\preprocessing\step2_registration" --out_root "D:\dataset proj\preprocessing\step3_skull_strip" --n_jobs 1
+
+python preprocessing\step4_crop.py --in_root "D:\dataset proj\preprocessing\step3_skull_strip" --out_root "D:\dataset proj\preprocessing\step4_crop" --n_jobs 1
+
+python preprocessing\step5_normalize.py --in_root "D:\dataset proj\preprocessing\step4_crop" --out_root "D:\dataset proj\preprocessing\step5_normalize" --n_jobs 1
+
+python preprocessing\step6_resize.py --in_root "D:\dataset proj\preprocessing\step5_normalize" --out_root "D:\dataset proj\dataset_preprocessed" --target_size 128 --n_jobs 1
+
+Run all 6 steps at once :
+
+python preprocessing\run_all.py `
+    --organised    "D:\dataset proj\dataset_organised" `
+    --work_dir     "D:\dataset proj\preprocessing" `
+    --final_out    "D:\dataset proj\dataset_preprocessed" `
+    --mni_template "D:\dataset proj\MNI152_T1_1mm.nii.gz" `
+    --target_size  128 `
+    --n_jobs       1
